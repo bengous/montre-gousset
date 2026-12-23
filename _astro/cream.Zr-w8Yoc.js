@@ -1,4 +1,4 @@
-import{a as e,i as t,n,r,t as i}from"./stage.BdN4sG0W.js";var a=11.9,o=.001,s=48,c=240,l=`
+import{a as e,i as t,n,r,t as i}from"./stage.C8WUVKsO.js";var a=11.9,o=.001,s=48,c=240,l=`
 uniform float hardening; // from 0, cream, to 1, guilloche
 varying vec2 vAt;        // on the dial, before the cream swells out of its circle
 
