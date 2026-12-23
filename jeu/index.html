@@ -47,10 +47,25 @@
     </script><script>(function(){const phone = "/montre-gousset/jeu/_astro/watch-phone.BmB2wNg7.glb";
 const desktop = "/montre-gousset/jeu/_astro/watch-desktop.ucj4ZNkV.glb";
 const PHONE = 600;
+const cv = "/montre-gousset/";
+const game = "/montre-gousset/jeu/";
 
   const detail = Math.min(screen.width, screen.height) < PHONE ? 'phone' : 'desktop';
-  window.watchRequest = { detail, response: fetch({ phone, desktop }[detail], { priority: 'low' }) };
-})();</script><script>(function(){const KEY = "rouanet/etabli/1";
+  const own = { phone, desktop }[detail];
+  const download = () => fetch(own, { priority: 'low' });
+  /** Whoever comes from the CV has this file already, under its address, unless the CV shows another watch. */
+  const takeFromTheCv = async () => {
+    // its name changes with its content: it is never too old
+    const answer = await fetch(own.replace(game, cv), { priority: 'low', cache: 'force-cache' });
+    return answer.ok ? answer : download();
+  };
+  const comesFromTheCv = document.referrer.split('?')[0] === location.origin + cv;
+  window.watchRequest = { detail, response: comesFromTheCv ? takeFromTheCv() : download() };
+})();</script><script>
+  addEventListener('online', () => {
+    if (document.querySelector('astro-island[ssr]')) location.reload();
+  });
+</script><script>(function(){const KEY = "rouanet/etabli/1";
 
   try {
     if (JSON.parse(localStorage.getItem(KEY))?.run) document.documentElement.dataset.waiting = '';
